@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — ClaimShield</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('claimshield-theme');
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <header class="auth-header">
+      <a href="/login.html" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12h6M12 9v6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">ClaimShield</span>
+          <span class="brand-sub">Claims & Fraud Risk Intelligence</span>
+        </div>
+      </a>
+      <div class="auth-header-actions">
+        <a href="/register.html" class="btn btn-secondary btn-sm">Create account</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <section class="auth-hero">
+        <div class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Real-Time Fraud Risk Scoring
+        </div>
+        <h1>Protect every health claim with explainable intelligence.</h1>
+        <p>
+          Adjudicate medical claims faster, catch duplicate submissions and billing anomalies before payout, and coordinate Special Investigations Unit (SIU) reviews from a unified workspace.
+        </p>
+
+        <div class="auth-stats">
+          <div class="auth-stat">
+            <strong class="tabular">7-Factor</strong>
+            <span>Explainable Risk Rules</span>
+          </div>
+          <div class="auth-stat">
+            <strong class="tabular">&lt; 100ms</strong>
+            <span>Live Claim Scoring</span>
+          </div>
+          <div class="auth-stat">
+            <strong class="tabular">SQLite</strong>
+            <span>Persistent Audit Store</span>
+          </div>
+        </div>
+
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="auth-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+            Automated duplicate detection, velocity spikes &amp; ICD-10 billing outliers
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+            </span>
+            Role-based access for Policyholders, Adjusters, Investigators &amp; Admins
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            Salted scrypt password hashing, signed HttpOnly sessions &amp; full audit trail
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-strong auth-card">
+        <div class="auth-card-header">
+          <h2>Welcome back</h2>
+          <p>Sign in to access your claims &amp; fraud assessment workspace.</p>
+        </div>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <div id="auth-alert" class="form-alert" role="alert"></div>
+
+          <div class="field">
+            <label for="login-email">Email address</label>
+            <input id="login-email" name="email" type="email" class="input" placeholder="you@organization.com" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="input-group">
+              <input id="login-password" name="password" type="password" class="input" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="input-icon-btn" data-toggle-password="login-password" aria-label="Show password">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button id="login-submit" type="submit" class="btn btn-primary btn-block">
+            Sign in to ClaimShield
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <div class="auth-divider">Quick demo accounts</div>
+        <div class="demo-grid">
+          <button type="button" class="demo-btn" data-demo-email="admin@claimshield.com" data-demo-pass="Admin@1234">
+            <strong>Admin / SIU</strong>
+            <span>Full platform</span>
+          </button>
+          <button type="button" class="demo-btn" data-demo-email="adjuster@claimshield.com" data-demo-pass="Adjuster@1234">
+            <strong>Adjuster</strong>
+            <span>Review claims</span>
+          </button>
+          <button type="button" class="demo-btn" data-demo-email="maya.patel@example.com" data-demo-pass="Member@1234">
+            <strong>Policyholder</strong>
+            <span>Submit &amp; track</span>
+          </button>
+        </div>
+
+        <p class="auth-switch">
+          New to ClaimShield? <a href="/register.html">Create an account</a>
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/theme.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

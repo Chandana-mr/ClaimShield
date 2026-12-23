@@ -1,0 +1,45 @@
+name: Deploy ClaimShield to AWS
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+env:
+  AWS_REGION: us-east-1
+  ENV_NAME: prod
+
+jobs:
+  verify-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Syntax check & train ML models
+        run: |
+          node --check server.js
+          node ml/train_models.js
+          node etl/pipeline.js
+
+      - name: Configure AWS credentials
+        if: env.AWS_ACCESS_KEY_ID != ''
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR & deploy stack
+        if: env.AWS_ACCESS_KEY_ID != ''
+        run: |
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          WEB_URI="$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/claimshield-web-$ENV_NAME:latest"
+          SPRING_URI="$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/claimshield-spring-$ENV_NAME:latest"
+          aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin "$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com"
+          docker build -t $WEB_URI . && docker push $WEB_URI
+          docker build -t $SPRING_URI ./spring-service && docker push $SPRING_URI
+          aws cloudformation deploy --template-file aws/template.yaml --stack-name claimshield-$ENV_NAME --capabilities CAPABILITY_IAM --parameter-overrides EnvironmentName=$ENV_NAME WebImageUri=$WEB_URI SpringImageUri=$SPRING_URI DbMasterPassword=${{ secrets.RDS_PASSWORD }}

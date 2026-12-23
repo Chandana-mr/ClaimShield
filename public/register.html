@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — ClaimShield</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('claimshield-theme');
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <header class="auth-header">
+      <a href="/login.html" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12h6M12 9v6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">ClaimShield</span>
+          <span class="brand-sub">Claims & Fraud Risk Intelligence</span>
+        </div>
+      </a>
+      <div class="auth-header-actions">
+        <a href="/login.html" class="btn btn-secondary btn-sm">Sign in</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <section class="auth-hero">
+        <div class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          Fast Onboarding
+        </div>
+        <h1>Start managing claims with transparent risk scoring.</h1>
+        <p>
+          Whether you are a policyholder submitting medical reimbursements or a claims specialist monitoring fraud exposure, ClaimShield adapts the workspace to your role immediately.
+        </p>
+
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="auth-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+            Automatic policy ID assignment for new members
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </span>
+            Instant fraud risk assessment &amp; real-time decision tracking
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
+            </span>
+            Switch effortlessly between light &amp; dark glassmorphic themes
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-strong auth-card">
+        <div class="auth-card-header">
+          <h2>Create your account</h2>
+          <p>Register directly into our SQLite-backed ClaimShield system.</p>
+        </div>
+
+        <form id="register-form" class="auth-form" novalidate>
+          <div id="auth-alert" class="form-alert" role="alert"></div>
+
+          <div class="field">
+            <label for="reg-name">Full name</label>
+            <input id="reg-name" name="full_name" type="text" class="input" placeholder="e.g. Jordan Rivera" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="reg-email">Email address</label>
+            <input id="reg-email" name="email" type="email" class="input" placeholder="jordan@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label>Account role</label>
+            <div class="role-cards">
+              <div class="role-option">
+                <input type="radio" id="role-policyholder" name="role" value="policyholder" checked />
+                <label for="role-policyholder">
+                  <strong>Policyholder</strong>
+                  <span>File &amp; track</span>
+                </label>
+              </div>
+              <div class="role-option">
+                <input type="radio" id="role-adjuster" name="role" value="adjuster" />
+                <label for="role-adjuster">
+                  <strong>Adjuster</strong>
+                  <span>Adjudicate</span>
+                </label>
+              </div>
+              <div class="role-option">
+                <input type="radio" id="role-investigator" name="role" value="investigator" />
+                <label for="role-investigator">
+                  <strong>Investigator</strong>
+                  <span>SIU fraud</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="reg-phone">Phone (optional)</label>
+              <input id="reg-phone" name="phone" type="tel" class="input" placeholder="+1 (555) 000-0000" />
+            </div>
+            <div class="field">
+              <label for="reg-policy">Policy / Staff ID (optional)</label>
+              <input id="reg-policy" name="policy_number" type="text" class="input" placeholder="Auto-generated" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <div class="input-group">
+                <input id="reg-password" name="password" type="password" class="input" placeholder="Min. 8 chars" autocomplete="new-password" required />
+                <button type="button" class="input-icon-btn" data-toggle-password="reg-password" aria-label="Show password">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="pw-meter"><div id="pw-meter-bar" class="pw-meter-bar"></div></div>
+              <span id="pw-hint" class="pw-hint">Use 8+ chars with uppercase &amp; numbers.</span>
+            </div>
+
+            <div class="field">
+              <label for="reg-confirm">Confirm password</label>
+              <input id="reg-confirm" name="confirm_password" type="password" class="input" placeholder="Repeat password" autocomplete="new-password" required />
+            </div>
+          </div>
+
+          <button id="register-submit" type="submit" class="btn btn-primary btn-block">
+            Create account &amp; continue
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account? <a href="/login.html">Sign in here</a>
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/theme.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

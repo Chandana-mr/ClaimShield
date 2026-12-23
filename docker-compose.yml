@@ -1,0 +1,29 @@
+services:
+  claimshield-web:
+    build: .
+    container_name: claimshield-web
+    ports:
+      - "3456:3456"
+    environment:
+      - PORT=3456
+      - CLAIMSHIELD_SECRET=${CLAIMSHIELD_SECRET:-change-this-in-production}
+      - SPRING_SERVICE_URL=http://claimshield-spring:8080
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - claimshield-db:/app/db
+    depends_on:
+      - claimshield-spring
+    restart: unless-stopped
+
+  claimshield-spring:
+    build: ./spring-service
+    container_name: claimshield-spring
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    restart: unless-stopped
+
+volumes:
+  claimshield-db:

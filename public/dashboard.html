@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — ClaimShield (Kaggle Data Edition)</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('claimshield-theme');
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <a href="#overview" class="brand" data-nav="overview">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12h6M12 9v6"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">ClaimShield</span>
+            <span class="brand-sub">Kaggle Fraud Intelligence</span>
+          </div>
+        </a>
+      </div>
+
+      <div>
+        <div class="nav-section-label">Workspace</div>
+        <nav class="nav-list">
+          <button type="button" class="nav-item active" data-nav="overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            Overview
+          </button>
+          <button type="button" class="nav-item" data-nav="claims">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Claims Registry
+          </button>
+          <button type="button" class="nav-item" data-nav="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Submit Claim
+          </button>
+          <button type="button" class="nav-item" data-nav="simulator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            Risk Simulator
+          </button>
+        </nav>
+      </div>
+
+      <div>
+        <div class="nav-section-label">Kaggle Analytics</div>
+        <nav class="nav-list">
+          <button type="button" class="nav-item" data-nav="insights">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Dataset Insights
+          </button>
+          <button type="button" class="nav-item" data-nav="health">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Health Benchmarks
+          </button>
+        </nav>
+      </div>
+
+      <div>
+        <div class="nav-section-label">AI · ML · Cloud</div>
+        <nav class="nav-list">
+          <button type="button" class="nav-item" data-nav="ml">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            ML Models
+          </button>
+          <button type="button" class="nav-item" data-nav="genai">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/></svg>
+            GenAI Studio
+          </button>
+          <button type="button" class="nav-item" data-nav="etl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            ETL Pipeline
+          </button>
+          <button type="button" class="nav-item" data-nav="cloud">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            AWS &amp; Spring Boot
+          </button>
+        </nav>
+      </div>
+
+      <div id="staff-nav-section">
+        <div class="nav-section-label">Fraud Operations</div>
+        <nav class="nav-list">
+          <button type="button" class="nav-item" data-nav="alerts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Fraud Alerts
+            <span id="nav-alert-count" class="nav-badge" style="display:none">0</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="providers">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M12 21v-4"/></svg>
+            Providers (1,000)
+          </button>
+          <button type="button" class="nav-item" data-nav="audit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Audit Log
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="nav-item" data-nav="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile &amp; Settings
+        </button>
+        <div class="user-card">
+          <div id="sidebar-avatar" class="avatar">CS</div>
+          <div class="user-meta">
+            <strong id="sidebar-user-name">Loading…</strong>
+            <span id="sidebar-user-role">User</span>
+          </div>
+          <button id="logout-btn" type="button" class="close-btn" title="Sign out" aria-label="Sign out">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-title-wrap">
+            <h1 id="topbar-title">Overview</h1>
+            <p id="topbar-subtitle">Powered by 39,600 real Kaggle health insurance records</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="topbar-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="global-search" type="search" placeholder="Search claim, XAI policy, ICD-10…" />
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-nav="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Claim
+          </button>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme" title="Switch light / dark theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ================= VIEW: OVERVIEW ================= -->
+        <section id="view-overview" class="view-panel active">
+          <div class="glass hero-banner">
+            <div>
+              <h2 id="welcome-heading">Welcome back</h2>
+              <p id="welcome-sub">Analyzing your uploaded Kaggle datasets with a validated 8-factor fraud scoring model.</p>
+              <div class="dataset-pill-row" id="dataset-pills">
+                <span class="dataset-pill">Fraud Claims: <strong id="pill-fraud">20,100</strong></span>
+                <span class="dataset-pill">Enhanced Claims: <strong id="pill-enh">4,500</strong></span>
+                <span class="dataset-pill">Health Profiles: <strong id="pill-health">15,000</strong></span>
+                <span class="dataset-pill">Hospitals: <strong id="pill-hosp">1,000</strong></span>
+                <span class="dataset-pill">Model Accuracy: <strong id="pill-acc">—</strong></span>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-nav="insights">View Dataset Insights</button>
+              <button type="button" class="btn btn-primary btn-sm" data-nav="claims">Browse Claims</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="glass kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Claims</span>
+                <div class="kpi-icon" style="background:var(--info-bg);color:var(--info-text)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+              </div>
+              <div id="kpi-total-claims" class="kpi-value tabular">0</div>
+              <div id="kpi-total-claims-sub" class="kpi-sub">Loading…</div>
+            </article>
+
+            <article class="glass kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Billed Volume</span>
+                <div class="kpi-icon" style="background:var(--accent-soft);color:var(--accent)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+              </div>
+              <div id="kpi-total-billed" class="kpi-value tabular">$0</div>
+              <div id="kpi-total-approved-sub" class="kpi-sub">Approved: $0</div>
+            </article>
+
+            <article class="glass kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Labeled Fraud / Flagged</span>
+                <div class="kpi-icon" style="background:var(--critical-bg);color:var(--critical-text)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+              </div>
+              <div id="kpi-flagged-claims" class="kpi-value tabular">0</div>
+              <div id="kpi-exposure-sub" class="kpi-sub">Actual fraud: 0</div>
+            </article>
+
+            <article class="glass kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Avg Fraud Risk Score</span>
+                <div class="kpi-icon" style="background:var(--medium-bg);color:var(--medium-text)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+              </div>
+              <div id="kpi-avg-risk" class="kpi-value tabular">0</div>
+              <div id="kpi-avg-risk-sub" class="kpi-sub">Calibrated 0–100 index</div>
+            </article>
+          </div>
+
+          <div class="charts-grid">
+            <article class="glass card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Yearly Claims Volume (2019–2025)</h3>
+                  <p class="card-sub">Billed exposure from synthetic_health_claims.csv with fraud counts</p>
+                </div>
+              </div>
+              <div id="trend-chart" class="chart-box"></div>
+            </article>
+
+            <article class="glass card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Predicted Risk Distribution</h3>
+                  <p class="card-sub">All claims segmented by 8-factor fraud risk band</p>
+                </div>
+              </div>
+              <div id="risk-donut" class="chart-box donut-wrap"></div>
+            </article>
+          </div>
+
+          <div class="bottom-grid">
+            <article class="glass card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Highest-Risk Priority Claims</h3>
+                  <p class="card-sub">Click any row to inspect Kaggle attributes &amp; fraud score breakdown</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-nav="claims">Browse all 20,100</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Claim / Policy</th>
+                      <th>Specialty</th>
+                      <th>Billed</th>
+                      <th>Risk</th>
+                      <th>Ground Truth</th>
+                    </tr>
+                  </thead>
+                  <tbody id="priority-claims-body"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="glass card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Highest-Risk Hospitals</h3>
+                  <p class="card-sub">Real fraud rate (min. 15 claims)</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-nav="providers">All 1,000</button>
+              </div>
+              <div id="top-providers-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: CLAIMS REGISTRY ================= -->
+        <section id="view-claims" class="view-panel">
+          <article class="glass card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Claims Registry (synthetic_health_claims.csv)</h3>
+                <p class="card-sub">Server-side paginated &amp; indexed across all 20,100 real Kaggle claims</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-nav="submit">+ Submit Claim</button>
+            </div>
+
+            <div class="filter-bar">
+              <input id="filter-search" type="search" class="input" placeholder="Search claim #, XAI policy, Hospital ID, ICD-10…" />
+              <select id="filter-prov-type" class="select" aria-label="Provider Type">
+                <option value="All">All Provider Types</option>
+                <option value="Specialist Office">Specialist Office</option>
+                <option value="Hospital">Hospital</option>
+                <option value="Clinic">Clinic</option>
+                <option value="Urgent Care">Urgent Care</option>
+                <option value="Laboratory">Laboratory</option>
+                <option value="Pharmacy">Pharmacy</option>
+              </select>
+              <select id="filter-specialty" class="select" aria-label="Specialty">
+                <option value="All">All Specialties</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Oncology">Oncology</option>
+                <option value="Radiology">Radiology</option>
+                <option value="General Practice">General Practice</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Psychiatry">Psychiatry</option>
+                <option value="Dermatology">Dermatology</option>
+                <option value="Physical Therapy">Physical Therapy</option>
+              </select>
+              <select id="filter-risk" class="select" aria-label="Risk Level">
+                <option value="All">All Risk Levels</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <select id="filter-fraud-label" class="select" aria-label="Kaggle Fraud Label">
+                <option value="All">All Fraud Labels</option>
+                <option value="1">Is_Fraudulent = True</option>
+                <option value="0">Is_Fraudulent = False</option>
+              </select>
+              <select id="filter-status" class="select" aria-label="Status">
+                <option value="All">All Statuses</option>
+                <option value="Investigating">Investigating</option>
+                <option value="Flagged">Flagged</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Approved">Approved</option>
+                <option value="Denied">Denied</option>
+              </select>
+              <select id="filter-sort" class="select" aria-label="Sort">
+                <option value="risk_desc">Highest Risk</option>
+                <option value="amount_desc">Highest Amount</option>
+                <option value="newest">Newest Date</option>
+                <option value="oldest">Oldest Date</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Claim / Policy</th>
+                    <th>Hospital / Type</th>
+                    <th>Specialty / Service</th>
+                    <th>Procs / Dist</th>
+                    <th>Billed</th>
+                    <th>Fraud Risk</th>
+                    <th>Kaggle Label</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="claims-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="pagination-bar">
+              <span id="claims-page-info">Showing 0–0 of 0</span>
+              <div class="pagination-controls">
+                <button id="claims-prev" type="button" class="btn btn-secondary btn-sm">← Prev</button>
+                <span id="claims-page-num" class="tabular" style="font-weight:700;padding:0 6px">1 / 1</span>
+                <button id="claims-next" type="button" class="btn btn-secondary btn-sm">Next →</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================= VIEW: KAGGLE INSIGHTS ================= -->
+        <section id="view-insights" class="view-panel">
+          <div class="glass card">
+            <div class="card-header" style="margin-bottom:0">
+              <div>
+                <h3 class="card-title">Kaggle Dataset Analytics &amp; Model Validation</h3>
+                <p class="card-sub">Live SQL aggregations across all 3 uploaded CSV datasets (39,600 rows)</p>
+              </div>
+              <div class="sub-tabs" role="tablist">
+                <button type="button" class="sub-tab active" data-insight-tab="fraud">Fraud Drivers (20.1K)</button>
+                <button type="button" class="sub-tab" data-insight-tab="enhanced">Enhanced Claims (4.5K)</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="insight-tab-fraud" style="display:flex;flex-direction:column;gap:18px">
+            <article class="glass card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Real Model Accuracy vs. Is_Fraudulent Ground Truth</h3>
+                  <p class="card-sub">Evaluated on all 20,100 claims (flag threshold: Risk Score ≥ 48)</p>
+                </div>
+              </div>
+              <div class="metric-strip" id="model-metric-strip"></div>
+              <div class="matrix-grid" id="confusion-matrix"></div>
+            </article>
+
+            <div class="insights-2col">
+              <article class="glass card">
+                <div class="card-header"><div><h3 class="card-title">Fraud Rate by Provider Type</h3><p class="card-sub">Specialist Office = 3× higher risk</p></div></div>
+                <div id="chart-prov-type" class="rate-bar-list"></div>
+              </article>
+              <article class="glass card">
+                <div class="card-header"><div><h3 class="card-title">Fraud Rate by Specialty</h3><p class="card-sub">Cardiology &amp; Orthopedics spike highest</p></div></div>
+                <div id="chart-specialty" class="rate-bar-list"></div>
+              </article>
+              <article class="glass card">
+                <div class="card-header"><div><h3 class="card-title">Fraud Rate by Procedure Count</h3><p class="card-sub">8–10 procedures indicate possible unbundling</p></div></div>
+                <div id="chart-procs" class="rate-bar-list"></div>
+              </article>
+              <article class="glass card">
+                <div class="card-header"><div><h3 class="card-title">Fraud Rate by Billing Tier &amp; Distance</h3><p class="card-sub">Real Kaggle anomaly buckets</p></div></div>
+                <div id="chart-amount-dist" class="rate-bar-list"></div>
+              </article>
+            </div>
+          </div>
+
+          <div id="insight-tab-enhanced" style="display:none;flex-direction:column;gap:18px">
+            <div class="insights-2col">
+              <article class="glass card">
+                <div class="card-header"><div><h3 class="card-title">Claim Status Breakdown</h3><p class="card-sub">From enhanced_health_insurance_claims.csv</p></div></div>
+                <div id="enh-status-bars" class="rate-bar-list"></div>
+              </article>
+              <article class="glass card">
+                <div class="card-header"><div><h3 class="card-title">Submission Method Breakdown</h3><p class="card-sub">Paper vs Online vs Phone claims</p></div></div>
+                <div id="enh-method-bars" class="rate-bar-list"></div>
+              </article>
+            </div>
+            <article class="glass card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Enhanced Claims Explorer (4,500 rows)</h3>
+                  <p class="card-sub">Filter by status and submission method</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <input id="enh-search" type="search" class="input" style="width:190px" placeholder="Search specialty / location…" />
+                  <select id="enh-status" class="select" style="width:auto">
+                    <option value="All">All Statuses</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Denied">Denied</option>
+                  </select>
+                  <select id="enh-method" class="select" style="width:auto">
+                    <option value="All">All Methods</option>
+                    <option value="Online">Online</option>
+                    <option value="Paper">Paper</option>
+                    <option value="Phone">Phone</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Claim ID</th><th>Date</th><th>Specialty</th><th>Type</th><th>Method</th><th>Income</th><th>Amount</th><th>Status</th></tr>
+                  </thead>
+                  <tbody id="enh-table-body"></tbody>
+                </table>
+              </div>
+              <div class="pagination-bar">
+                <span id="enh-page-info">Showing 0–0 of 0</span>
+                <div class="pagination-controls">
+                  <button id="enh-prev" type="button" class="btn btn-secondary btn-sm">← Prev</button>
+                  <span id="enh-page-num" class="tabular" style="font-weight:700;padding:0 6px">1 / 1</span>
+                  <button id="enh-next" type="button" class="btn btn-secondary btn-sm">Next →</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: HEALTH BENCHMARKS ================= -->
+        <section id="view-health" class="view-panel">
+          <div class="split-layout">
+            <article class="glass card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Health Risk &amp; Cost Benchmarks (healthinsurance.csv)</h3>
+                  <p class="card-sub">Average annual claim cost across 15,000 real member health profiles</p>
+                </div>
+              </div>
+              <h4 style="margin:0 0 10px;font-size:0.9rem">Smoker vs. Non-Smoker Average Claim</h4>
+              <div id="health-smoker-bars" class="rate-bar-list" style="margin-bottom:18px"></div>
+              <h4 style="margin:0 0 10px;font-size:0.9rem">By Hereditary Condition</h4>
+              <div id="health-disease-bars" class="rate-bar-list"></div>
+            </article>
+
+            <aside class="glass card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Cohort Claim Cost Estimator</h3>
+                  <p class="card-sub">Matches similar real profiles from healthinsurance.csv</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label for="est-age">Age</label><input id="est-age" type="number" class="input tabular" value="42" min="18" max="90" /></div>
+                <div class="field"><label for="est-bmi">BMI</label><input id="est-bmi" type="number" class="input tabular" value="28.5" step="0.5" min="12" max="55" /></div>
+                <div class="field span-2">
+                  <label for="est-disease">Hereditary Disease</label>
+                  <select id="est-disease" class="select">
+                    <option value="NoDisease">No Disease</option>
+                    <option value="HeartDisease">Heart Disease</option>
+                    <option value="Diabetes">Diabetes</option>
+                    <option value="Cancer">Cancer</option>
+                    <option value="High BP">High BP</option>
+                    <option value="Obesity">Obesity</option>
+                    <option value="Arthritis">Arthritis</option>
+                    <option value="Alzheimer">Alzheimer</option>
+                    <option value="Epilepsy">Epilepsy</option>
+                    <option value="EyeDisease">Eye Disease</option>
+                  </select>
+                </div>
+                <div class="field"><label class="checkbox-row"><input id="est-smoker" type="checkbox" /> Smoker</label></div>
+                <div class="field"><label class="checkbox-row"><input id="est-diabetes" type="checkbox" /> Diabetes</label></div>
+                <div class="span-2"><button id="est-run-btn" type="button" class="btn btn-primary btn-block">Estimate Expected Claim Cost</button></div>
+              </div>
+              <div id="est-result" class="detail-box" style="margin-top:14px;text-align:center">
+                <span>Estimated Average Claim</span>
+                <strong style="font-size:1.6rem;color:var(--accent)">—</strong>
+              </div>
+            </aside>
+          </div>
+
+          <article class="glass card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Member Health Profiles (15,000 rows)</h3>
+                <p class="card-sub">Search by city, job title, or hereditary condition</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <input id="hp-search" type="search" class="input" style="width:200px" placeholder="City or job title…" />
+                <select id="hp-smoker" class="select" style="width:auto">
+                  <option value="All">All Members</option>
+                  <option value="1">Smokers Only</option>
+                  <option value="0">Non-Smokers Only</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Age / Sex</th><th>BMI / BP</th><th>Disease</th><th>Smoker</th><th>Diabetes</th><th>City</th><th>Job Title</th><th>Claim Cost</th></tr>
+                </thead>
+                <tbody id="hp-table-body"></tbody>
+              </table>
+            </div>
+            <div class="pagination-bar">
+              <span id="hp-page-info">Showing 0–0 of 0</span>
+              <div class="pagination-controls">
+                <button id="hp-prev" type="button" class="btn btn-secondary btn-sm">← Prev</button>
+                <span id="hp-page-num" class="tabular" style="font-weight:700;padding:0 6px">1 / 1</span>
+                <button id="hp-next" type="button" class="btn btn-secondary btn-sm">Next →</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================= VIEW: SUBMIT CLAIM ================= -->
+        <section id="view-submit" class="view-panel">
+          <div class="split-layout">
+            <article class="glass card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Submit New Health Claim</h3>
+                  <p class="card-sub">Uses the exact Kaggle schema &amp; scores in real time before saving</p>
+                </div>
+              </div>
+
+              <div style="margin-bottom:14px">
+                <div class="card-sub" style="margin-bottom:8px">Quick Kaggle test scenarios:</div>
+                <div class="chip-row">
+                  <button type="button" class="chip" data-preset="low">Low-Risk Inpatient Care</button>
+                  <button type="button" class="chip" data-preset="medium">Medium-Risk Urgent Care</button>
+                  <button type="button" class="chip" data-preset="critical">Critical Specialist Fraud Profile</button>
+                </div>
+              </div>
+
+              <form id="submit-claim-form" class="form-grid" novalidate>
+                <div id="submit-alert" class="form-alert span-2" role="alert"></div>
+
+                <div class="field"><label for="clm-patient">Patient name</label><input id="clm-patient" type="text" class="input" required /></div>
+                <div class="field"><label for="clm-policy">Policy number (XAI...)</label><input id="clm-policy" type="text" class="input" required /></div>
+
+                <div class="field">
+                  <label for="clm-prov-type">Provider type</label>
+                  <select id="clm-prov-type" class="select">
+                    <option value="Hospital">Hospital</option>
+                    <option value="Clinic">Clinic</option>
+                    <option value="Urgent Care">Urgent Care</option>
+                    <option value="Laboratory">Laboratory</option>
+                    <option value="Pharmacy">Pharmacy</option>
+                    <option value="Specialist Office">Specialist Office (High Risk)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="clm-specialty">Provider specialty</label>
+                  <select id="clm-specialty" class="select">
+                    <option value="General Practice">General Practice</option>
+                    <option value="Cardiology">Cardiology (High Risk)</option>
+                    <option value="Orthopedics">Orthopedics (High Risk)</option>
+                    <option value="Neurology">Neurology</option>
+                    <option value="Oncology">Oncology</option>
+                    <option value="Radiology">Radiology</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                    <option value="Psychiatry">Psychiatry</option>
+                    <option value="Dermatology">Dermatology</option>
+                    <option value="Physical Therapy">Physical Therapy</option>
+                  </select>
+                </div>
+
+                <div class="field span-2">
+                  <label for="clm-provider">Hospital / Provider ID</label>
+                  <select id="clm-provider" class="select"></select>
+                </div>
+
+                <div class="field">
+                  <label for="clm-type">Service type</label>
+                  <select id="clm-type" class="select">
+                    <option value="Inpatient">Inpatient</option>
+                    <option value="Outpatient">Outpatient</option>
+                    <option value="Emergency Room">Emergency Room</option>
+                    <option value="Laboratory">Laboratory</option>
+                    <option value="Pharmacy">Pharmacy</option>
+                    <option value="Ambulance">Ambulance</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="clm-admission">Admission type</label>
+                  <select id="clm-admission" class="select">
+                    <option value="Elective">Elective</option>
+                    <option value="Urgent">Urgent</option>
+                    <option value="Emergency">Emergency</option>
+                    <option value="Trauma">Trauma</option>
+                    <option value="Newborn">Newborn</option>
+                  </select>
+                </div>
+
+                <div class="field"><label for="clm-icd">Diagnosis code (ICD-10)</label><input id="clm-icd" type="text" class="input" value="J02.9" required /></div>
+                <div class="field"><label for="clm-cpt">Procedure code (CPT)</label><input id="clm-cpt" type="text" class="input" value="99203" required /></div>
+
+                <div class="field"><label for="clm-amount">Claim amount ($)</label><input id="clm-amount" type="number" class="input tabular" value="320000" min="1" required /></div>
+                <div class="field"><label for="clm-procs">Number of procedures (1–10)</label><input id="clm-procs" type="number" class="input tabular" value="4" min="1" max="20" /></div>
+
+                <div class="field"><label for="clm-dist">Patient–Provider distance (mi)</label><input id="clm-dist" type="number" class="input tabular" value="85" min="0" step="1" /></div>
+                <div class="field"><label for="clm-los">Length of stay (days)</label><input id="clm-los" type="number" class="input tabular" value="3" min="0" /></div>
+
+                <div class="field"><label for="clm-date">Service date</label><input id="clm-date" type="date" class="input" required /></div>
+                <div class="field"><label for="clm-deductible">Deductible ($)</label><input id="clm-deductible" type="number" class="input tabular" value="1500" min="0" /></div>
+
+                <div class="field span-2">
+                  <label class="checkbox-row"><input id="clm-late" type="checkbox" /> Claim submitted late (past filing window)</label>
+                </div>
+
+                <div class="field span-2">
+                  <label for="clm-desc">Notes / clinical summary</label>
+                  <textarea id="clm-desc" class="textarea" placeholder="Brief summary of diagnosis and billed procedures…"></textarea>
+                </div>
+
+                <div class="span-2" style="display:flex;gap:10px;justify-content:flex-end">
+                  <button type="reset" class="btn btn-secondary">Reset</button>
+                  <button id="clm-submit-btn" type="submit" class="btn btn-primary">Submit &amp; Run Fraud Assessment</button>
+                </div>
+              </form>
+            </article>
+
+            <aside class="glass card gauge-panel">
+              <div style="width:100%;text-align:left">
+                <h3 class="card-title">Live Fraud Risk Preview</h3>
+                <p class="card-sub">Powered by our Kaggle-calibrated 8-factor engine</p>
+              </div>
+              <div id="submit-gauge"></div>
+              <div id="submit-rec" class="gauge-rec">Adjust fields to preview the fraud risk score.</div>
+              <div id="submit-factors" class="factor-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: RISK SIMULATOR ================= -->
+        <section id="view-simulator" class="view-panel">
+          <div class="split-layout">
+            <article class="glass card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Interactive Kaggle Fraud Risk Simulator</h3>
+                  <p class="card-sub">Test how each real Kaggle feature shifts the risk score (0–100)</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="sim-prov-type">Provider type</label>
+                  <select id="sim-prov-type" class="select">
+                    <option value="Specialist Office" selected>Specialist Office (49.9% fraud)</option>
+                    <option value="Hospital">Hospital (16.5% fraud)</option>
+                    <option value="Clinic">Clinic (16.8% fraud)</option>
+                    <option value="Urgent Care">Urgent Care (17.0% fraud)</option>
+                    <option value="Laboratory">Laboratory (16.1% fraud)</option>
+                    <option value="Pharmacy">Pharmacy (16.1% fraud)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sim-specialty">Provider specialty</label>
+                  <select id="sim-specialty" class="select">
+                    <option value="Cardiology" selected>Cardiology (46.5% fraud)</option>
+                    <option value="Orthopedics">Orthopedics (45.7% fraud)</option>
+                    <option value="Neurology">Neurology (17.0% fraud)</option>
+                    <option value="Oncology">Oncology (16.8% fraud)</option>
+                    <option value="General Practice">General Practice (17.8% fraud)</option>
+                    <option value="Radiology">Radiology (16.2% fraud)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sim-type">Service type</label>
+                  <select id="sim-type" class="select">
+                    <option value="Outpatient" selected>Outpatient</option>
+                    <option value="Laboratory">Laboratory</option>
+                    <option value="Emergency Room">Emergency Room</option>
+                    <option value="Pharmacy">Pharmacy</option>
+                    <option value="Ambulance">Ambulance</option>
+                    <option value="Inpatient">Inpatient</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sim-admission">Admission type</label>
+                  <select id="sim-admission" class="select">
+                    <option value="Elective" selected>Elective (32.3%)</option>
+                    <option value="Urgent">Urgent (32.2%)</option>
+                    <option value="Emergency">Emergency (18.0%)</option>
+                    <option value="Trauma">Trauma (19.9%)</option>
+                    <option value="Newborn">Newborn (19.8%)</option>
+                  </select>
+                </div>
+                <div class="field"><label for="sim-amount">Claim amount ($)</label><input id="sim-amount" type="number" class="input tabular" value="950000" min="0" step="50000" /></div>
+                <div class="field"><label for="sim-procs">Number of procedures</label><input id="sim-procs" type="number" class="input tabular" value="9" min="1" max="15" /></div>
+                <div class="field"><label for="sim-dist">Distance (miles)</label><input id="sim-dist" type="number" class="input tabular" value="650" min="0" step="50" /></div>
+                <div class="field"><label for="sim-los">Length of stay (days)</label><input id="sim-los" type="number" class="input tabular" value="0" min="0" max="60" /></div>
+                <div class="field"><label class="checkbox-row"><input id="sim-late" type="checkbox" checked /> Submitted late</label></div>
+                <div class="field"><label class="checkbox-row"><input id="sim-dup" type="checkbox" /> Simulate duplicate Claim_ID</label></div>
+                <div class="span-2"><button id="sim-run-btn" type="button" class="btn btn-primary">Recalculate Score</button></div>
+              </div>
+            </article>
+
+            <aside class="glass card gauge-panel">
+              <div style="width:100%;text-align:left">
+                <h3 class="card-title">Simulated Risk Result</h3>
+                <p class="card-sub">Transparent Kaggle rule breakdown</p>
+              </div>
+              <div id="sim-gauge"></div>
+              <div id="sim-rec" class="gauge-rec">Loading…</div>
+              <div id="sim-factors" class="factor-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: FRAUD ALERTS ================= -->
+        <section id="view-alerts" class="view-panel">
+          <article class="glass card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Top Priority Fraud Alerts Queue</h3>
+                <p class="card-sub">60 highest-risk automated rule triggers from the Kaggle dataset</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <select id="alert-status-filter" class="select" style="width:auto">
+                  <option value="All">All Statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="Investigating">Investigating</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Dismissed">Dismissed</option>
+                </select>
+                <select id="alert-severity-filter" class="select" style="width:auto">
+                  <option value="All">All Severities</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                </select>
+              </div>
+            </div>
+            <div id="alerts-list" class="alert-list"></div>
+          </article>
+        </section>
+
+        <!-- ================= VIEW: PROVIDERS ================= -->
+        <section id="view-providers" class="view-panel">
+          <article class="glass card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Healthcare Provider Directory (1,000 Kaggle Hospitals)</h3>
+                <p class="card-sub">Aggregated automatically from Hospital_ID in synthetic_health_claims.csv</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <input id="prov-search" type="search" class="input" style="width:200px" placeholder="Hospital #, city, specialty…" />
+                <select id="prov-risk-filter" class="select" style="width:auto">
+                  <option value="All">All Risk Tiers</option>
+                  <option value="High">High Risk (35%+)</option>
+                  <option value="Medium">Medium Risk (20–34%)</option>
+                  <option value="Low">Low Risk (&lt;20%)</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Hospital / Code</th><th>Type</th><th>Specialty</th><th>Location</th><th>Claims</th><th>Fraud Cases</th><th>Fraud Rate</th><th>Risk Tier</th></tr>
+                </thead>
+                <tbody id="providers-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================= VIEW: AUDIT LOG ================= -->
+        <section id="view-audit" class="view-panel">
+          <article class="glass card">
+            <div class="card-header">
+              <div><h3 class="card-title">System Audit Log</h3><p class="card-sub">Dataset imports, logins, claims, and SIU review actions</p></div>
+              <button id="refresh-audit-btn" type="button" class="btn btn-secondary btn-sm">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead>
+                <tbody id="audit-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================= VIEW: ML MODELS ================= -->
+        <section id="view-ml" class="view-panel">
+          <article class="glass card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Trained Machine Learning Models (Holdout Test Set)</h3>
+                <p id="ml-meta-sub" class="card-sub">4 supervised models trained on 16,080 claims &amp; tested on 4,020 unseen Kaggle rows</p>
+              </div>
+              <span class="badge badge-low">Live Inference Ready</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Model</th><th>Accuracy</th><th>ROC-AUC</th><th>Precision</th><th>Recall</th><th>F1 Score</th><th>Threshold</th><th>TP / FP / FN / TN</th></tr>
+                </thead>
+                <tbody id="ml-models-body"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <div class="split-layout">
+            <article class="glass card">
+              <div class="card-header">
+                <div><h3 class="card-title">Live ML Ensemble Predictor</h3><p class="card-sub">Scores a claim simultaneously with Random Forest, Logistic Regression &amp; Gaussian NB</p></div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="ml-prov-type">Provider Type</label>
+                  <select id="ml-prov-type" class="select">
+                    <option value="Specialist Office" selected>Specialist Office</option>
+                    <option value="Hospital">Hospital</option>
+                    <option value="Clinic">Clinic</option>
+                    <option value="Urgent Care">Urgent Care</option>
+                    <option value="Laboratory">Laboratory</option>
+                    <option value="Pharmacy">Pharmacy</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ml-specialty">Specialty</label>
+                  <select id="ml-specialty" class="select">
+                    <option value="Cardiology" selected>Cardiology</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                    <option value="Neurology">Neurology</option>
+                    <option value="Oncology">Oncology</option>
+                    <option value="General Practice">General Practice</option>
+                    <option value="Radiology">Radiology</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ml-service">Service Type</label>
+                  <select id="ml-service" class="select">
+                    <option value="Laboratory" selected>Laboratory</option>
+                    <option value="Outpatient">Outpatient</option>
+                    <option value="Emergency Room">Emergency Room</option>
+                    <option value="Inpatient">Inpatient</option>
+                    <option value="Pharmacy">Pharmacy</option>
+                    <option value="Ambulance">Ambulance</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ml-admission">Admission Type</label>
+                  <select id="ml-admission" class="select">
+                    <option value="Elective" selected>Elective</option>
+                    <option value="Urgent">Urgent</option>
+                    <option value="Emergency">Emergency</option>
+                    <option value="Trauma">Trauma</option>
+                    <option value="Newborn">Newborn</option>
+                  </select>
+                </div>
+                <div class="field"><label for="ml-amount">Claim Amount ($)</label><input id="ml-amount" type="number" class="input tabular" value="980000" step="25000" /></div>
+                <div class="field"><label for="ml-procs">Number of Procedures</label><input id="ml-procs" type="number" class="input tabular" value="9" min="1" max="15" /></div>
+                <div class="field"><label for="ml-dist">Distance (miles)</label><input id="ml-dist" type="number" class="input tabular" value="720" min="0" /></div>
+                <div class="field"><label for="ml-los">Length of Stay (days)</label><input id="ml-los" type="number" class="input tabular" value="0" min="0" /></div>
+                <div class="field span-2"><label class="checkbox-row"><input id="ml-late" type="checkbox" checked /> Submitted late past standard filing window</label></div>
+                <div class="span-2"><button id="ml-predict-btn" type="button" class="btn btn-primary">Run ML Ensemble Inference</button></div>
+              </div>
+              <div style="margin-top:18px">
+                <h4 style="margin:0 0 10px;font-size:0.9rem">Top Global Feature Importances (RF + LR)</h4>
+                <div id="ml-importance-bars" class="rate-bar-list"></div>
+              </div>
+            </article>
+
+            <aside class="glass card gauge-panel">
+              <div style="width:100%;text-align:left"><h3 class="card-title">ML Prediction Output</h3><p class="card-sub">Real probability breakdown per model</p></div>
+              <div id="ml-verdict-box" class="gauge-rec" style="text-align:center;font-weight:700">Click Run ML Ensemble Inference</div>
+              <div id="ml-prob-grid" class="ml-prob-grid"></div>
+              <div style="width:100%;text-align:left"><h4 style="margin:8px 0 8px;font-size:0.86rem">Top Logistic Feature Contributions</h4><div id="ml-contrib-list" class="rate-bar-list"></div></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: GENAI STUDIO ================= -->
+        <section id="view-genai" class="view-panel">
+          <div class="split-layout">
+            <article class="glass card">
+              <div class="card-header">
+                <div><h3 class="card-title">Generative AI Studio</h3><p class="card-sub">Draft grounded SIU briefs, letters, board reports &amp; patient explainers from live SQLite records</p></div>
+              </div>
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="genai-type">Document Type</label>
+                  <select id="genai-type" class="select">
+                    <option value="siu_brief">SIU Fraud Investigation Brief</option>
+                    <option value="denial_letter">Formal Audit / Documentation Request Letter</option>
+                    <option value="executive_report">Executive Board Fraud Portfolio Report</option>
+                    <option value="plain_explainer">Plain-English Claim Explainer (Policyholder)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="genai-claim">Claim # (blank = highest risk)</label>
+                  <input id="genai-claim" type="text" class="input" placeholder="e.g. CLM-8762" />
+                </div>
+                <div class="field">
+                  <label for="genai-tone">Tone (letters)</label>
+                  <select id="genai-tone" class="select">
+                    <option value="professional">Formal &amp; Professional</option>
+                    <option value="empathetic">Empathetic &amp; Supportive</option>
+                  </select>
+                </div>
+                <div class="span-2">
+                  <button id="genai-run-btn" type="button" class="btn btn-primary btn-block">Generate with ClaimShield GenAI</button>
+                </div>
+              </div>
+
+              <div style="margin-top:18px">
+                <div class="card-header" style="margin-bottom:8px">
+                  <h4 style="margin:0;font-size:0.9rem" id="genai-out-title">Generated Output</h4>
+                  <div style="display:flex;gap:6px">
+                    <button id="genai-copy-btn" type="button" class="btn btn-secondary btn-sm">Copy</button>
+                    <button id="genai-download-btn" type="button" class="btn btn-secondary btn-sm">Download .txt</button>
+                  </div>
+                </div>
+                <div id="genai-output" class="genai-output">Select a document type and click "Generate with ClaimShield GenAI".</div>
+              </div>
+            </article>
+
+            <aside class="glass card">
+              <div class="card-header"><div><h3 class="card-title">Recent Generated Artifacts</h3><p class="card-sub">Saved to SQLite genai_artifacts table</p></div></div>
+              <div id="genai-history-list" class="alert-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: ETL PIPELINE ================= -->
+        <section id="view-etl" class="view-panel">
+          <article class="glass card">
+            <div class="card-header">
+              <div><h3 class="card-title">ETL Data Engineering Pipeline</h3><p class="card-sub">Extract → Transform → Validate → Load across all 3 Kaggle CSVs (39,600 rows)</p></div>
+              <button id="etl-run-btn" type="button" class="btn btn-primary btn-sm">▶ Run ETL Now</button>
+            </div>
+            <div id="etl-summary-strip" class="metric-strip"></div>
+            <div id="etl-flow" class="etl-flow"></div>
+          </article>
+
+          <div class="insights-2col">
+            <article class="glass card">
+              <div class="card-header"><div><h3 class="card-title">Automated Data Quality Checks</h3><p class="card-sub">Executed on every pipeline run</p></div></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Check</th><th>Measured</th><th>Status</th></tr></thead>
+                  <tbody id="etl-checks-body"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="glass card">
+              <div class="card-header"><div><h3 class="card-title">ETL Run History</h3><p class="card-sub">Stored in SQLite etl_runs</p></div></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Run ID</th><th>Rows</th><th>Duplicates</th><th>Quality</th><th>Time</th></tr></thead>
+                  <tbody id="etl-history-body"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: AWS & SPRING BOOT ================= -->
+        <section id="view-cloud" class="view-panel">
+          <div class="insights-2col">
+            <article class="glass card">
+              <div class="card-header">
+                <div><h3 class="card-title">Java 17 Spring Boot Microservice</h3><p class="card-sub">spring-service/ · REST API + JPA (H2 local / RDS PostgreSQL AWS)</p></div>
+                <span id="spring-status-badge" class="badge badge-medium">Checking…</span>
+              </div>
+              <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:0">
+                Mirrors ClaimShield's calibrated 8-factor fraud scoring &amp; logistic ML formula at <code>/api/v1/claims</code>, <code>/api/v1/predict</code>, and <code>/api/v1/health</code>.
+              </p>
+              <pre class="code-block">cd "C:\Users\Chaithanya H\.gemini\antigravity\scratch\claimshield"
+docker compose up --build
+# Node.js Web/ML/AI/ETL : http://localhost:3456
+# Spring Boot API       : http://localhost:8080/api/v1/health</pre>
+            </article>
+
+            <article class="glass card">
+              <div class="card-header">
+                <div><h3 class="card-title">One-Command AWS Deployment</h3><p class="card-sub">CloudFormation + ECR + ECS Fargate + RDS + S3 + Bedrock</p></div>
+                <span id="ai-provider-badge" class="badge badge-info badge-no-dot">Local Grounded AI</span>
+              </div>
+              <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:0">
+                Deploy both containers, encrypted S3 data lake, RDS PostgreSQL 16, ALB routing, CloudWatch Logs, and Bedrock IAM policy using the included PowerShell script:
+              </p>
+              <pre class="code-block">.\aws\deploy.ps1 -Region us-east-1 -Env prod -DbPassword "StrongPassword123!"
+# Or Terraform:
+cd aws/terraform && terraform init && terraform apply</pre>
+            </article>
+          </div>
+
+          <article class="glass card">
+            <div class="card-header"><div><h3 class="card-title">Included AWS &amp; DevOps Infrastructure Files</h3><p class="card-sub">Production-ready templates generated inside your project folder</p></div></div>
+            <div id="aws-assets-grid" class="aws-grid"></div>
+          </article>
+        </section>
+
+        <!-- ================= VIEW: PROFILE ================= -->
+        <section id="view-profile" class="view-panel">
+          <div class="split-layout">
+            <article class="glass card">
+              <div class="card-header"><div><h3 class="card-title">Account Profile</h3><p class="card-sub">Update your contact details stored in SQLite</p></div></div>
+              <form id="profile-form" class="form-grid">
+                <div id="profile-alert" class="form-alert span-2" role="alert"></div>
+                <div class="field span-2"><label for="prof-name">Full name</label><input id="prof-name" type="text" class="input" required /></div>
+                <div class="field"><label for="prof-email">Email</label><input id="prof-email" type="email" class="input" disabled /></div>
+                <div class="field"><label for="prof-policy">Policy / Staff ID</label><input id="prof-policy" type="text" class="input" disabled /></div>
+                <div class="field"><label for="prof-phone">Phone</label><input id="prof-phone" type="tel" class="input" /></div>
+                <div class="field"><label for="prof-dept">Plan / Department</label><input id="prof-dept" type="text" class="input" /></div>
+                <div class="span-2"><button type="submit" class="btn btn-primary">Save Changes</button></div>
+              </form>
+            </article>
+            <aside class="glass card">
+              <div class="card-header"><div><h3 class="card-title">Appearance &amp; Session</h3><p class="card-sub">Theme &amp; background image toggle</p></div></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--surface-subtle);border:1px solid var(--border);margin-bottom:14px">
+                <div><strong style="display:block;font-size:0.9rem">Light / Dark Theme</strong><span style="font-size:0.78rem;color:var(--text-muted)">Swaps UI theme &amp; dashboard photo</span></div>
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+                  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+              </div>
+              <div class="detail-box" style="margin-bottom:14px"><span>Active Role</span><strong id="prof-role-badge" style="text-transform:capitalize">—</strong></div>
+              <button id="profile-logout-btn" type="button" class="btn btn-danger btn-block">Sign Out</button>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Claim Detail Drawer -->
+  <div id="drawer-overlay" class="overlay"></div>
+  <aside id="claim-drawer" class="drawer" aria-label="Claim detail drawer">
+    <div class="drawer-header">
+      <div><h3 id="drawer-claim-number">Claim Detail</h3><span id="drawer-claim-sub" class="card-sub">—</span></div>
+      <button id="drawer-close" type="button" class="close-btn" aria-label="Close drawer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- Floating AI Chatbot -->
+  <button id="chat-fab" type="button" class="chat-fab" aria-label="Open ClaimShield AI Chatbot">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Ask AI
+  </button>
+
+  <section id="chat-panel" class="glass-strong chat-panel" aria-label="ClaimShield AI Assistant">
+    <div class="chat-header">
+      <div class="chat-header-title">
+        <strong>ClaimShield AI Assistant</strong>
+        <span id="chat-provider-label">RAG grounded on 39,600 live records</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button id="chat-clear-btn" type="button" class="close-btn" title="Clear chat" aria-label="Clear chat">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+        </button>
+        <button id="chat-close-btn" type="button" class="close-btn" aria-label="Close chat">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="chat-messages" class="chat-messages"></div>
+    <div id="chat-suggestions" class="chat-suggestions"></div>
+    <form id="chat-form" class="chat-input-row">
+      <input id="chat-input" type="text" class="input" placeholder="Ask about CLM-8762, ML models, ETL, AWS…" autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </section>
+
+  <script src="/js/theme.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/advanced.js"></script>
+</body>
+</html>

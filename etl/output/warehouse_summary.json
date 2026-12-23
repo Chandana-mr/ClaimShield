@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-23T13:36:28.076Z",
+  "total_records": 39600,
+  "quality_score": 90.85,
+  "datasets": {
+    "synthetic_health_claims": {
+      "rows": 20100,
+      "fraud_count": 5011,
+      "fraud_rate_pct": 24.93,
+      "duplicates_flagged": 100,
+      "avg_claim_amount": 1245349.03,
+      "avg_procedures": 5.51,
+      "specialist_office_share_pct": 25.29,
+      "long_distance_share_pct": 49.84
+    },
+    "enhanced_health_insurance_claims": {
+      "rows": 4500,
+      "columns": 17
+    },
+    "healthinsurance": {
+      "rows": 15000,
+      "columns": 13,
+      "bmi_outliers": 956
+    }
+  },
+  "checks": [
+    {
+      "name": "Zero Negative / Null Claim Amounts",
+      "passed": true,
+      "value": "0 bad",
+      "severity": "Pass"
+    },
+    {
+      "name": "ICD-10 Diagnosis Code Completeness",
+      "passed": true,
+      "value": "100.00%",
+      "severity": "Pass"
+    },
+    {
+      "name": "ISO Service Date Format Check",
+      "passed": true,
+      "value": "0 invalid",
+      "severity": "Pass"
+    },
+    {
+      "name": "Duplicate Claim_ID Detection",
+      "passed": true,
+      "value": "100 flagged",
+      "severity": "Warn"
+    },
+    {
+      "name": "Member BMI Range Audit (10–70)",
+      "passed": false,
+      "value": "956 outlier(s)",
+      "severity": "Warn"
+    },
+    {
+      "name": "Schema Header Integrity (3/3 CSVs)",
+      "passed": true,
+      "value": "30/17/13 cols",
+      "severity": "Pass"
+    }
+  ]
+}

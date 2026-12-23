@@ -1,0 +1,13 @@
+{
+  "name": "claimshield",
+  "version": "1.0.0",
+  "description": "Health Insurance Claims Management and Fraud Risk Assessment System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
